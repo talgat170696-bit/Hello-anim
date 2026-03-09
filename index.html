@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Animatory Astana | Детские праздники и аниматоры</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        body { font-family: 'Nunito', sans-serif; }
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: 0;
+            opacity: 0.6;
+            animation: float 20s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        .character-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .character-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+        .wave svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 150px;
+        }
+        .phone-mockup {
+            animation: phoneFloat 6s ease-in-out infinite;
+        }
+        @keyframes phoneFloat {
+            0%, 100% { transform: translateY(0px) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(-5deg); }
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            animation: whatsappPulse 2s infinite;
+        }
+        @keyframes whatsappPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+        }
+        .calc-option {
+            transition: all 0.3s ease;
+        }
+        .calc-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .calc-option.selected {
+            border-color: #9333ea;
+            background: linear-gradient(135deg, #f3e8ff 0%, #fce7f3 100%);
+            transform: scale(1.02);
+        }
+        .price-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+        .checkbox-custom {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s;
+        }
+        .checkbox-custom:checked {
+            background: #9333ea;
+            border-color: #9333ea;
+        }
+        .checkbox-custom:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+
+    <!-- Floating Blobs -->
+    <div class="blob bg-purple-300 w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="blob bg-pink-300 w-80 h-80 rounded-full top-40 right-0 translate-x-1/3" style="animation-delay: -5s;"></div>
+    <div class="blob bg-yellow-200 w-64 h-64 rounded-full bottom-40 left-20" style="animation-delay: -10s;"></div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/77771234567?text=Здравствуйте!%20Хочу%20заказать%20праздник%20у%20Hello%20Animatory" target="_blank" class="whatsapp-float bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition transform">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-500 rounded-full flex items-center justify-center text-white font-bold text-xl">H</div>
+                    <span class="text-2xl font-black text-gray-800 tracking-tight">hello.<span class="text-purple-600">animatory</span>.astana</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#calculator" class="text-gray-600 hover:text-purple-600 font-semibold transition">Калькулятор</a>
+                    <a href="#programs" class="text-gray-600 hover:text-purple-600 font-semibold transition">Программы</a>
+                    <a href="#characters" class="text-gray-600 hover:text-purple-600 font-semibold transition">Персонажи</a>
+                    <a href="#reviews" class="text-gray-600 hover:text-purple-600 font-semibold transition">Отзывы</a>
+                    <a href="https://wa.me/77771234567" target="_blank" class="bg-green-500 text-white px-4 py-2 rounded-full font-bold hover:bg-green-600 transition flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        WhatsApp
+                    </a>
+                    <a href="#contact" class="bg-gradient-to-r from-purple-600 to-pink-500 text-white px-6 py-2 rounded-full font-bold hover:shadow-lg hover:scale-105 transition transform">Заказать</a>
+                </div>
+                <button class="md:hidden text-gray-600" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#calculator" class="block px-3 py-2 text-gray-600 hover:text-purple-600 font-semibold">Калькулятор</a>
+                <a href="#programs" class="block px-3 py-2 text-gray-600 hover:text-purple-600 font-semibold">Программы</a>
+                <a href="#characters" class="block px-3 py-2 text-gray-600 hover:text-purple-600 font-semibold">Персонажи</a>
+                <a href="https://wa.me/77771234567" class="block px-3 py-2 text-green-600 font-bold">Написать в WhatsApp</a>
+                <a href="#contact" class="block px-3 py-2 text-purple-600 font-bold">Заказать праздник</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-block px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-bold mb-6 animate-pulse">
+                        🎉 Более 500 проведённых праздников в Астане
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-black text-gray-900 leading-tight mb-6">
+                        Детские <span class="gradient-text">праздники</span> с любимыми героями
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+                        Организуем незабываемые праздники для детей в Астане. Профессиональные аниматоры, яркие шоу-программы и индивидуальный подход к каждому ребёнку.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button onclick="scrollToSection('calculator')" class="bg-gradient-to-r from-purple-600 to-pink-500 text-white px-8 py-4 rounded-full font-bold text-lg hover:shadow-2xl hover:scale-105 transition transform flex items-center justify-center gap-2">
+                            <span>Рассчитать стоимость</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        </button>
+                        <a href="https://wa.me/77771234567" target="_blank" class="bg-green-500 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-green-600 transition flex items-center justify-center gap-2">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            Написать в WhatsApp
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="relative z-10 phone-mockup">
+                        <div class="bg-white rounded-3xl shadow-2xl p-6 max-w-md mx-auto border-4 border-purple-100">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-2xl">🦸</div>
+                                <div>
+                                    <div class="font-bold text-gray-800">Железный Человек</div>
+                                    <div class="text-sm text-gray-500">Свободен завтра</div>
+                                </div>
+                                <div class="ml-auto text-green-500 font-bold">25 000 ₸</div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-purple-50 rounded-xl p-3 flex items-center gap-3">
+                                    <span class="text-2xl">🎪</span>
+                                    <div class="text-sm font-semibold text-gray-700">Шоу с мыльными пузырями</div>
+                                </div>
+                                <div class="bg-pink-50 rounded-xl p-3 flex items-center gap-3">
+                                    <span class="text-2xl">🎮</span>
+                                    <div class="text-sm font-semibold text-gray-700">Интерактивные игры</div>
+                                </div>
+                                <div class="bg-yellow-50 rounded-xl p-3 flex items-center gap-3">
+                                    <span class="text-2xl">📸</span>
+                                    <div class="text-sm font-semibold text-gray-700">Фотосессия с героем</div>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 bg-gradient-to-r from-purple-600 to-pink-500 text-white py-3 rounded-xl font-bold">Забронировать</button>
+                        </div>
+                    </div>
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-yellow-300 rounded-full opacity-50 blur-2xl"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-pink-300 rounded-full opacity-50 blur-2xl"></div>
+                </div>
+            </div>
+        </div>
+        <div class="wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="fill-white"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-purple-50/50 to-pink-50/50 -z-10"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-purple-600 font-bold tracking-wider uppercase text-sm">Онлайн расчёт</span>
+                <h2 class="text-3xl md:text-5xl font-black text-gray-900 mt-2 mb-4">Калькулятор стоимости</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Выберите параметры праздника и получите точную стоимость за 1 минуту</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+                <div class="grid lg:grid-cols-3">
+                    <!-- Options -->
+                    <div class="lg:col-span-2 p-8 space-y-8">
+                        
+                        <!-- Duration -->
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-sm">1</span>
+                                Длительность праздника
+                            </h3>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <button onclick="selectOption('duration', 1, 0)" class="calc-option duration-btn p-4 border-2 border-gray-200 rounded-xl text-center hover:border-purple-300" data-value="1">
+                                    <div class="text-2xl mb-1">⏱️</div>
+                                    <div class="font-bold text-gray-900">1 час</div>
+                                    <div class="text-sm text-gray-500">Базовый</div>
+                                </button>
+                                <button onclick="selectOption('duration', 1.5, 5000)" class="calc-option duration-btn selected p-4 border-2 border-purple-500 rounded-xl text-center bg-purple-50" data-value="1.5">
+                                    <div class="text-2xl mb-1">⭐</div>
+                                    <div class="font-bold text-gray-900">1.5 часа</div>
+                                    <div class="text-sm text-gray-500">Популярное</div>
+                                </button>
+                                <button onclick="selectOption('duration', 2, 10000)" class="calc-option duration-btn p-4 border-2 border-gray-200 rounded-xl text-center hover:border-purple-300" data-value="2">
+                                    <div class="text-2xl mb-1">🎉</div>
+                                    <div class="font-bold text-gray-900">2 часа</div>
+                                    <div class="text-sm text-gray-500">Максимум</div>
+                                </button>
+                                <button onclick="selectOption('duration', 3, 15000)" class="calc-option duration-btn p-4 border-2 border-gray-200 rounded-xl text-center hover:border-purple-300" data-value="3">
+                                    <div class="text-2xl mb-1">👑</div>
+                                    <div class="font-bold text-gray-900">3 часа</div>
+                                    <div class="text-sm text-gray-500">VIP</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Characters -->
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-sm">2</span>
+                                Количество персонажей
+                            </h3>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                <button onclick="selectOption('characters', 1, 25000)" class="calc-option char-btn selected p-4 border-2 border-purple-500 rounded-xl text-center bg-purple-50" data-value="1">
+                                    <div class="text-3xl mb-1">🦸</div>
+                                    <div class="font-bold text-gray-900">1 персонаж</div>
+                                    <div class="text-sm text-purple-600 font-semibold">25 000 ₸</div>
+                                </button>
+                                <button onclick="selectOption('characters', 2, 45000)" class="calc-option char-btn p-4 border-2 border-gray-200 rounded-xl text-center hover:border-purple-300" data-value="2">
+                                    <div class="text-3xl mb-1">🦸🦸‍♀️</div>
+                                    <div class="font-bold text-gray-900">2 персонажа</div>
+                                    <div class="text-sm text-purple-600 font-semibold">45 000 ₸</div>
+                                </button>
+                                <button onclick="selectOption('characters', 3, 65000)" class="calc-option char-btn p-4 border-2 border-gray-200 rounded-xl text-center hover:border-purple-300" data-value="3">
+                                    <div class="text-3xl mb-1">🦸🦸‍♀️🤖</div>
+                                    <div class="font-bold text-gray-900">3 персонажа</div>
+                                    <div class="text-sm text-purple-600 font-semibold">65 000 ₸</div>
+                                </button>
+                                <button onclick="selectOption('characters', 4, 85000)" class="calc-option char-btn p-4 border-2 border-gray-200 rounded-xl text-center hover:border-purple-300" data-value="4">
+                                    <div class="text-3xl mb-1">🎭</div>
+                                    <div class="font-bold text-gray-900">Шоу-программа</div>
+                                    <div class="text-sm text-purple-600 font-semibold">85 000 ₸</div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Add-ons -->
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+                                <span class="w-8 h-8 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-sm">3</span>
+                                Дополнительные услуги
+                            </h3>
+                            <div class="space-y-3">
+                                <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-purple-300 transition calc-checkbox" onclick="toggleAddon('bubbles', 5000)">
+                                    <input type="checkbox" class="checkbox-custom mr-4" id="addon-bubbles">
+                                    <div class="flex-1">
+                                        <div class="font-bold text-gray-900">Шоу мыльных пузырей</div>
+                                        <div class="text-sm text-gray-500">Гигантские пузыри и пузырь-мания</div>
+                                    </div>
+                                    <div class="font-bold text-purple-600">+5 000 ₸</div>
+                                </label>
+                                <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-purple-300 transition calc-checkbox" onclick="toggleAddon('science', 8000)">
+                                    <input type="checkbox" class="checkbox-custom mr-4" id="addon-science">
+                                    <div class="flex-1">
+                                        <div class="font-bold text-gray-900">Научное шоу</div>
+                                        <div class="text-sm text-gray-500">Химические эксперименты с безопасными реактивами</div>
+                                    </div>
+                                    <div class="font-bold text-purple-600">+8 000 ₸</div>
+                                </label>
+                                <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-purple-300 transition calc-checkbox" onclick="toggleAddon('photo', 10000)">
+                                    <input type="checkbox" class="checkbox-custom mr-4" id="addon-photo">
+                                    <div class="flex-1">
+                                        <div class="font-bold text-gray-900">Фото/видеосъёмка</div>
+                                        <div class="text-sm text-gray-500">Профессиональный фотограф + монтаж видео</div>
+                                    </div>
+                                    <div class="font-bold text-purple-600">+10 000 ₸</div>
+                                </label>
+                                <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-purple-300 transition calc-checkbox" onclick="toggleAddon('decor', 15000)">
+                                    <input type="checkbox" class="checkbox-custom mr-4" id="addon-decor">
+                                    <div class="flex-1">
+                                        <div class="font-bold text-gray-900">Оформление зала</div>
+                                        <div class="text-sm text-gray-500">Шары, баннеры, фотозона в тематике</div>
+                                    </div>
+                                    <div class="font-bold text-purple-600">+15 000 ₸</div>
+                                </label>
+                                <label class="flex items-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-purple-300 transition calc-checkbox" onclick="toggleAddon('cake', 12000)">
+                                    <input type="checkbox" class="checkbox-custom mr-4" id="addon-cake">
+                                    <div class="flex-1">
+                                        <div class="font-bold text-gray-900">Торт в подарок</div>
+                                        <div class="text-sm text-gray-500">Авторский торт на 10 персон с фигуркой героя</div>
+                                    </div>
+                                    <div class="font-bold text-purple-600">+12 000 ₸</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="bg-gradient-to-br from-purple-600 to-pink-500 p-8 text-white flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6">Ваша конфигурация</h3>
+                            
+                            <div class="space-y-4 mb-6">
+                                <div class="flex justify-between items-center pb-3 border-b border-white/20">
+                                    <span class="text-purple-100">Длительность:</span>
+                                    <span class="font-bold" id="summary-duration">1.5 часа</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-3 border-b border-white/20">
+                                    <span class="text-purple-100">Персонажи:</span>
+                                    <span class="font-bold" id="summary-characters">1 персонаж</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-3 border-b border-white/20">
+                                    <span class="text-purple-100">Дополнительно:</span>
+                                    <span class="font-bold text-right" id="summary-addons">Ничего не выбрано</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-white/10 rounded-2xl p-6 mb-6">
+                                <div class="text-sm text-purple-100 mb-1">Итоговая стоимость:</div>
+                                <div class="text-5xl font-black" id="total-price">30 000 ₸</div>
+                                <div class="text-sm text-purple-100 mt-2">* При заказе с сайта скидка 10%</div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-2 text-sm">
+                                    <svg class="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                    <span>Бесплатный выезд по Астане</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-sm">
+                                    <svg class="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                    <span>Подарки всем гостям</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-sm">
+                                    <svg class="w-5 h-5 text-yellow-300" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                    <span>Музыкальное оборудование</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 mt-8">
+                            <button onclick="sendToWhatsApp()" class="w-full bg-green-500 hover:bg-green-400 text-white py-4 rounded-xl font-bold text-lg transition flex items-center justify-center gap-2">
+                                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                Заказать в WhatsApp
+                            </button>
+                            <button onclick="scrollToSection('contact')" class="w-full bg-white/20 hover:bg-white/30 text-white py-3 rounded-xl font-bold transition">
+                                Оставить заявку на сайте
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Почему родители выбирают нас</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Мы знаем, как важен этот день для вашего ребёнка. Поэтому подходим к каждому празднику с максимальной ответственностью.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-8 text-center hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center text-4xl mx-auto mb-6">🎯</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Индивидуальный подход</h3>
+                    <p class="text-gray-600">Разрабатываем программу под возраст, интересы и количество детей. Никаких шаблонных решений.</p>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-3xl p-8 text-center hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center text-4xl mx-auto mb-6">⭐</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Проверенные аниматоры</h3>
+                    <p class="text-gray-600">Только профессиональные актёры с опытом работы с детьми. Проверка документов и медкнижек.</p>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-3xl p-8 text-center hover:shadow-xl transition duration-300 transform hover:-translate-y-2">
+                    <div class="w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center text-4xl mx-auto mb-6">🎁</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Подарки каждому гостю</h3>
+                    <p class="text-gray-600">В стоимость включены небольшие подарки для всех участников праздника и именинника.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-purple-600 font-bold tracking-wider uppercase text-sm">Популярные герои</span>
+                <h2 class="text-3xl md:text-5xl font-black text-gray-900 mt-2 mb-4">150+ персонажей от 25 000 ₸</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">От классических сказочных героев до современных персонажей из мультфильмов и игр</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="character-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer group">
+                    <div class="w-full aspect-square bg-gradient-to-br from-red-400 to-pink-500 rounded-2xl mb-4 flex items-center justify-center text-6xl group-hover:scale-110 transition transform">🕷️</div>
+                    <h3 class="font-bold text-lg text-gray-900 text-center">Человек-Паук</h3>
+                    <p class="text-purple-600 text-center font-semibold">от 30 000 ₸</p>
+                </div>
+                <div class="character-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer group">
+                    <div class="w-full aspect-square bg-gradient-to-br from-blue-400 to-cyan-500 rounded-2xl mb-4 flex items-center justify-center text-6xl group-hover:scale-110 transition transform">❄️</div>
+                    <h3 class="font-bold text-lg text-gray-900 text-center">Эльза</h3>
+                    <p class="text-purple-600 text-center font-semibold">от 28 000 ₸</p>
+                </div>
+                <div class="character-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer group">
+                    <div class="w-full aspect-square bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl mb-4 flex items-center justify-center text-6xl group-hover:scale-110 transition transform">🦸</div>
+                    <h3 class="font-bold text-lg text-gray-900 text-center">Железный Человек</h3>
+                    <p class="text-purple-600 text-center font-semibold">от 35 000 ₸</p>
+                </div>
+                <div class="character-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer group">
+                    <div class="w-full aspect-square bg-gradient-to-br from-purple-400 to-pink-500 rounded-2xl mb-4 flex items-center justify-center text-6xl group-hover:scale-110 transition transform">🦄</div>
+                    <h3 class="font-bold text-lg text-gray-900 text-center">Единорог</h3>
+                    <p class="text-purple-600 text-center font-semibold">от 25 000 ₸</p>
+                </div>
+                <div class="character-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer group">
+                    <div class="w-full aspect-square bg-gradient-to-br from-green-400 to-teal-500 rounded-2xl mb-4 flex items-center justify-center text-6xl group-hover:scale-110 transition transform">🦖</div>
+                    <h3 class="font-bold text-lg text-gray-900 text-center">Динозавр</h3>
+                    <p class="text-purple-600 text-center font-semibold">от 32 000 ₸</p>
+                </div>
+                <div class="character-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer group">
+                    <div class="w-full aspect-square bg-gradient-to-br from-pink-400 to-rose-500 rounded-2xl mb-4 flex items-center justify-center text-6xl group-hover:scale-110 transition transform">👸</div>
+                    <h3 class="font-bold text-lg text-gray-900 text-center">Принцесса</h3>
+                    <p class="text-purple-600 text-center font-semibold">от 27 000 ₸</p>
+                </div>
+                <div class="character-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer group">
+                    <div class="w-full aspect-square bg-gradient-to-br from-indigo-400 to-purple-500 rounded-2xl mb-4 flex items-center justify-center text-6xl group-hover:scale-110 transition transform">🤖</div>
+                    <h3 class="font-bold text-lg text-gray-900 text-center">Трансформер</h3>
+                    <p class="text-purple-600 text-center font-semibold">от 40 000 ₸</p>
+                </div>
+                <div class="character-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer group">
+                    <div class="w-full aspect-square bg-gradient-to-br from-cyan-400 to-blue-500 rounded-2xl mb-4 flex items-center justify-center text-6xl group-hover:scale-110 transition transform">🧜</div>
+                    <h3 class="font-bold text-lg text-gray-900 text-center">Русалочка</h3>
+                    <p class="text-purple-600 text-center font-semibold">от 28 000 ₸</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://wa.me/77771234567?text=Привет!%20Хочу%20посмотреть%20всех%20персонажей" target="_blank" class="inline-flex items-center gap-2 bg-green-500 text-white px-8 py-3 rounded-full font-bold hover:bg-green-600 transition">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Запросить полный каталог в WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black text-gray-900 mb-4">Готовые программы праздников</h2>
+                <p class="text-gray-600">Выберите подходящий формат или создадим индивидуальную программу</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white border-2 border-gray-100 rounded-3xl p-8 hover:border-purple-300 transition duration-300 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-bl-xl">Хит</div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Мини</h3>
+                    <div class="text-4xl font-black text-purple-600 mb-4">25 000 ₸</div>
+                    <ul class="space-y-3 mb-8 text-gray-600">
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>1 аниматор (1 час)</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>До 8 детей</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Игры и конкурсы</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Музыкальное сопровождение</li>
+                    </ul>
+                    <a href="https://wa.me/77771234567?text=Хочу%20заказать%20пакет%20Мини" target="_blank" class="block w-full py-3 border-2 border-green-500 text-green-600 rounded-xl font-bold hover:bg-green-500 hover:text-white transition text-center">Заказать в WhatsApp</a>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-600 to-pink-500 rounded-3xl p-8 text-white relative overflow-hidden transform scale-105 shadow-2xl">
+                    <div class="absolute top-0 right-0 bg-yellow-300 text-yellow-900 text-xs font-bold px-3 py-1 rounded-bl-xl">Популярное</div>
+                    <h3 class="text-2xl font-bold mb-2">Стандарт</h3>
+                    <div class="text-4xl font-black mb-4">45 000 ₸</div>
+                    <ul class="space-y-3 mb-8 text-purple-100">
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>2 аниматора (1.5 часа)</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>До 15 детей</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Шоу программа</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Фото/видеосъёмка</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Подарки гостям</li>
+                    </ul>
+                    <a href="https://wa.me/77771234567?text=Хочу%20заказать%20пакет%20Стандарт" target="_blank" class="block w-full py-3 bg-white text-purple-600 rounded-xl font-bold hover:bg-yellow-300 hover:text-yellow-900 transition text-center">Заказать в WhatsApp</a>
+                </div>
+                
+                <div class="bg-white border-2 border-gray-100 rounded-3xl p-8 hover:border-purple-300 transition duration-300">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Премиум</h3>
+                    <div class="text-4xl font-black text-purple-600 mb-4">80 000 ₸</div>
+                    <ul class="space-y-3 mb-8 text-gray-600">
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>3 аниматора (2 часа)</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>До 30 детей</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Квест + мастер-класс</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Декорации и реквизит</li>
+                        <li class="flex items-center gap-2"><svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Торт в подарок</li>
+                    </ul>
+                    <a href="https://wa.me/77771234567?text=Хочу%20заказать%20пакет%20Премиум" target="_blank" class="block w-full py-3 border-2 border-green-500 text-green-600 rounded-xl font-bold hover:bg-green-500 hover:text-white transition text-center">Заказать в WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-20 bg-purple-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-black text-gray-900 text-center mb-16">Что говорят родители</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-3xl p-8 shadow-lg">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Заказывали Человека-Паука на 6-летие сына. Это была бомба! Дети в восторге, аниматор профессионал. Даже взрослые оторваться не могли от игр."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold">АК</div>
+                        <div>
+                            <div class="font-bold text-gray-900">Анна К.</div>
+                            <div class="text-sm text-gray-500">мама Миши, 6 лет</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-lg">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Второй год обращаемся в Hello Animatory. Всегда на высоте! В этом году была Эльза — дочка счастлива до сих пор. Спасибо за чудесный праздник!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold">ДМ</div>
+                        <div>
+                            <div class="font-bold text-gray-900">Дария М.</div>
+                            <div class="text-sm text-gray-500">мама Софии, 5 лет</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl p-8 shadow-lg">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                        <span class="text-yellow-400 text-xl">★</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">"Организовали праздник в детском саду для группы из 20 детей. Всё чётко, по времени, без накладок. Аниматоры — молодцы, держат внимание детей на протяжении всей программы."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-teal-400 rounded-full flex items-center justify-center text-white font-bold">РС</div>
+                        <div>
+                            <div class="font-bold text-gray-900">Руслан С.</div>
+                            <div class="text-sm text-gray-500">папа двойняшек, 4 года</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="contact" class="py-20 bg-gray-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-purple-900/50 to-pink-900/50"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-4xl md:text-6xl font-black mb-6">Готовы сделать праздник незабываемым?</h2>
+            <p class="text-xl text-gray-300 mb-8">Оставьте заявку прямо сейчас и получите скидку 10% на первый заказ</p>
+            
+            <div class="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-8">
+                <a href="https://wa.me/77771234567?text=Здравствуйте!%20Хочу%20заказать%20праздник" target="_blank" class="bg-green-500 hover:bg-green-400 text-white px-8 py-4 rounded-2xl font-bold text-lg transition flex items-center justify-center gap-3">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <div class="text-left">
+                        <div class="text-sm opacity-90">Написать в</div>
+                        <div class="text-xl">WhatsApp</div>
+                    </div>
+                </a>
+                <button onclick="toggleForm()" class="bg-gradient-to-r from-purple-500 to-pink-500 hover:shadow-2xl text-white px-8 py-4 rounded-2xl font-bold text-lg transition flex items-center justify-center gap-3">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <div class="text-left">
+                        <div class="text-sm opacity-90">Заполнить</div>
+                        <div class="text-xl">Форму на сайте</div>
+                    </div>
+                </button>
+            </div>
+
+            <form id="contactForm" class="hidden max-w-md mx-auto space-y-4 bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20 text-left" onsubmit="event.preventDefault(); submitForm();">
+                <input type="text" placeholder="Ваше имя" class="w-full px-6 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-purple-400 transition" required>
+                <input type="tel" placeholder="Номер телефона" class="w-full px-6 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:outline-none focus:border-purple-400 transition" required>
+                <select class="w-full px-6 py-4 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-purple-400 transition [&>option]:text-gray-900">
+                    <option value="" class="text-gray-900">Возраст ребёнка</option>
+                    <option value="1-3" class="text-gray-900">1-3 года</option>
+                    <option value="4-6" class="text-gray-900">4-6 лет</option>
+                    <option value="7-10" class="text-gray-900">7-10 лет</option>
+                    <option value="10+" class="text-gray-900">10+ лет</option>
+                </select>
+                <button type="submit" class="w-full py-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl font-bold text-lg hover:shadow-2xl transition transform">
+                    Отправить заявку
+                </button>
+                <p class="text-sm text-gray-400 text-center">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-purple-600 to-pink-500 rounded-full flex items-center justify-center text-white font-bold">H</div>
+                        <span class="text-xl font-bold text-white">hello.animatory.astana</span>
+                    </div>
+                    <p class="text-sm">Профессиональные детские праздники в Астане с 2018 года.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Услуги</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Аниматоры</a></li>
+                        <li><a href="#" class="hover:text-white transition">Шоу программы</a></li>
+                        <li><a href="#" class="hover:text-white transition">Квесты</a></li>
+                        <li><a href="#" class="hover:text-white transition">Выпускные</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Контакты</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>г. Астана</li>
+                        <li><a href="tel:+77771234567" class="hover:text-white transition">+7 (777) 123-45-67</a></li>
+                        <li>hello@animatory.kz</li>
+                        <li>Ежедневно 9:00-21:00</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Мы в соцсетях</h4>
+                    <div class="flex gap-4">
+                        <a href="https://wa.me/77771234567" target="_blank" class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center hover:scale-110 transition">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center hover:scale-110 transition text-white font-bold">IG</a>
+                        <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:scale-110 transition text-white font-bold">VK</a>
+                        <a href="#" class="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center hover:scale-110 transition text-white font-bold">TG</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-sm">
+                <p>&copy; 2024 hello.animatory.astana. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Calculator State
+        let calculatorState = {
+            duration: 1.5,
+            durationPrice: 5000,
+            characters: 1,
+            charactersPrice: 25000,
+            addons: {
+                bubbles: { selected: false, price: 5000, name: 'Шоу мыльных пузырей' },
+                science: { selected: false, price: 8000, name: 'Научное шоу' },
+                photo: { selected: false, price: 10000, name: 'Фото/видеосъёмка' },
+                decor: { selected: false, price: 15000, name: 'Оформление зала' },
+                cake: { selected: false, price: 12000, name: 'Торт в подарок' }
+            }
+        };
+
+        function selectOption(type, value, price) {
+            // Update state
+            if (type === 'duration') {
+                calculatorState.duration = value;
+                calculatorState.durationPrice = price;
+                
+                // Update UI
+                document.querySelectorAll('.duration-btn').forEach(btn => {
+                    btn.classList.remove('selected', 'border-purple-500', 'bg-purple-50');
+                    btn.classList.add('border-gray-200');
+                    if (parseFloat(btn.dataset.value) === value) {
+                        btn.classList.add('selected', 'border-purple-500', 'bg-purple-50');
+                        btn.classList.remove('border-gray-200');
+                    }
+                });
+                
+                // Update summary text
+                const durationText = value === 1 ? '1 час' : value === 1.5 ? '1.5 часа' : value === 2 ? '2 часа' : '3 часа';
+                document.getElementById('summary-duration').textContent = durationText;
+            } else if (type === 'characters') {
+                calculatorState.characters = value;
+                calculatorState.charactersPrice = price;
+                
+                // Update UI
+                document.querySelectorAll('.char-btn').forEach(btn => {
+                    btn.classList.remove('selected', 'border-purple-500', 'bg-purple-50');
+                    btn.classList.add('border-gray-200');
+                    if (parseInt(btn.dataset.value) === value) {
+                        btn.classList.add('selected', 'border-purple-500', 'bg-purple-50');
+                        btn.classList.remove('border-gray-200');
+                    }
+                });
+                
+                // Update summary text
+                const charText = value === 1 ? '1 персонаж' : value === 4 ? 'Шоу-программа' : value + ' персонажа';
+                document.getElementById('summary-characters').textContent = charText;
+            }
+            
+            calculateTotal();
+        }
+
+        function toggleAddon(addonId, price) {
+            const checkbox = document.getElementById('addon-' + addonId);
+            checkbox.checked = !checkbox.checked;
+            
+            calculatorState.addons[addonId].selected = checkbox.checked;
+            
+            // Update checkbox parent styling
+            const parent = checkbox.closest('.calc-checkbox');
+            if (checkbox.checked) {
+                parent.classList.add('border-purple-500', 'bg-purple-50');
+                parent.classList.remove('border-gray-200');
+            } else {
+                parent.classList.remove('border-purple-500', 'bg-purple-50');
+                parent.classList.add('border-gray-200');
+            }
+            
+            updateAddonsSummary();
+            calculateTotal();
+        }
+
+        function updateAddonsSummary() {
+            const selectedAddons = Object.entries(calculatorState.addons)
+                .filter(([key, value]) => value.selected)
+                .map(([key, value]) => value.name);
+            
+            document.getElementById('summary-addons').textContent = selectedAddons.length > 0 
+                ? selectedAddons.join(', ') 
+                : 'Ничего не выбрано';
+        }
+
+        function calculateTotal() {
+            let total = calculatorState.charactersPrice + calculatorState.durationPrice;
+            
+            Object.values(calculatorState.addons).forEach(addon => {
+                if (addon.selected) total += addon.price;
+            });
+            
+            // Apply 10% discount for online orders
+            const discountedTotal = Math.round(total * 0.9);
+            
+            // Animate price change
+            const priceElement = document.getElementById('total-price');
+            animateValue(priceElement, parseInt(priceElement.textContent.replace(/\D/g, '')), discountedTotal, 500);
+        }
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = value.toLocaleString('ru-RU') + ' ₸';
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function sendToWhatsApp() {
+            const durationText = calculatorState.duration === 1 ? '1 час' : calculatorState.duration === 1.5 ? '1.5 часа' : calculatorState.duration === 2 ? '2 часа' : '3 часа';
+            const charText = calculatorState.characters === 1 ? '1 персонаж' : calculatorState.characters === 4 ? 'Шоу-программа' : calculatorState.characters + ' персонажа';
+            
+            const selectedAddons = Object.entries(calculatorState.addons)
+                .filter(([key, value]) => value.selected)
+                .map(([key, value]) => value.name)
+                .join(', ') || 'Нет';
+            
+            const total = document.getElementById('total-price').textContent;
+            
+            const message = `Здравствуйте! Хочу заказать праздник:%0A%0A📅 Длительность: ${durationText}%0A🦸 Персонажи: ${charText}%0A✨ Дополнительно: ${selectedAddons}%0A💰 Примерная стоимость: ${total}%0A%0AЖду обратной связи!`;
+            
+            window.open(`https://wa.me/77771234567?text=${message}`, '_blank');
+        }
+
+        // Other functions
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleForm() {
+            const form = document.getElementById('contactForm');
+            form.classList.toggle('hidden');
+            if (!form.classList.contains('hidden')) {
+                form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function submitForm() {
+            alert('Спасибо! Мы свяжемся с вами в ближайшее время.');
+            document.getElementById('contactForm').reset();
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.character-card').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: { trigger: card, start: "top 85%" },
+                y: 50, opacity: 0, duration: 0.6, delay: i * 0.1, ease: "power2.out"
+            });
+        });
+
+        // Initialize calculator
+        calculateTotal();
+    </script>
+</body>
+</html>
